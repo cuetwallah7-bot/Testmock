@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mock Test Platform</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div id="app">
+        <!-- Navigation -->
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="nav-logo">
+                    <i class="fas fa-graduation-cap"></i>
+                    <span>MockTest Pro</span>
+                </div>
+                <div class="nav-links" id="navLinks">
+                    <a href="#" onclick="showSection('home')">Home</a>
+                    <a href="#" onclick="showSection('exams')">Exams</a>
+                    <a href="#" onclick="showSection('results')">Results</a>
+                    <span id="userSection">
+                        <a href="#" onclick="showSection('login')">Login</a>
+                        <a href="#" onclick="showSection('register')">Register</a>
+                    </span>
+                </div>
+                <div class="nav-toggle" id="navToggle">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Home Section -->
+        <section id="home" class="section active">
+            <div class="hero">
+                <div class="hero-content">
+                    <h1>Welcome to MockTest Pro</h1>
+                    <p>Prepare for your exams with our comprehensive test series</p>
+                    <div class="hero-buttons">
+                        <button class="btn-primary" onclick="showSection('exams')">Start Testing</button>
+                        <button class="btn-secondary" onclick="showSection('login')">Student Login</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="features">
+                <div class="container">
+                    <h2>Why Choose Us?</h2>
+                    <div class="features-grid">
+                        <div class="feature-card">
+                            <i class="fas fa-bolt"></i>
+                            <h3>Fast & Reliable</h3>
+                            <p>Quick loading and seamless test experience</p>
+                        </div>
+                        <div class="feature-card">
+                            <i class="fas fa-chart-line"></i>
+                            <h3>Detailed Analytics</h3>
+                            <p>Get detailed performance reports and rankings</p>
+                        </div>
+                        <div class="feature-card">
+                            <i class="fas fa-mobile-alt"></i>
+                            <h3>Mobile Friendly</h3>
+                            <p>Access tests from any device, anywhere</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Login Section -->
+        <section id="login" class="section">
+            <div class="container">
+                <div class="auth-form">
+                    <h2>Login to Your Account</h2>
+                    <form id="loginForm">
+                        <div class="form-group">
+                            <label for="loginEmail">Email</label>
+                            <input type="email" id="loginEmail" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="loginPassword">Password</label>
+                            <input type="password" id="loginPassword" required>
+                        </div>
+                        <button type="submit" class="btn-primary">Login</button>
+                    </form>
+                    <p>Don't have an account? <a href="#" onclick="showSection('register')">Register here</a></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Register Section -->
+        <section id="register" class="section">
+            <div class="container">
+                <div class="auth-form">
+                    <h2>Create New Account</h2>
+                    <form id="registerForm">
+                        <div class="form-group">
+                            <label for="regName">Full Name</label>
+                            <input type="text" id="regName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="regEmail">Email</label>
+                            <input type="email" id="regEmail" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="regPhone">Phone</label>
+                            <input type="tel" id="regPhone">
+                        </div>
+                        <div class="form-group">
+                            <label for="regPassword">Password</label>
+                            <input type="password" id="regPassword" required>
+                        </div>
+                        <button type="submit" class="btn-primary">Register</button>
+                    </form>
+                    <p>Already have an account? <a href="#" onclick="showSection('login')">Login here</a></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Dashboard Section -->
+        <section id="dashboard" class="section">
+            <div class="container">
+                <div class="dashboard-header">
+                    <h2>Welcome, <span id="userName"></span>!</h2>
+                    <div id="adminPanel" style="display: none;">
+                        <button class="btn-admin" onclick="showAdminPanel()">Admin Panel</button>
+                    </div>
+                </div>
+                
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <i class="fas fa-file-alt"></i>
+                        <h3 id="totalTests">0</h3>
+                        <p>Tests Taken</p>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-trophy"></i>
+                        <h3 id="avgScore">0%</h3>
+                        <p>Average Score</p>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-clock"></i>
+                        <h3 id="totalTime">0</h3>
+                        <p>Minutes Practiced</p>
+                    </div>
+                </div>
+
+                <div class="dashboard-actions">
+                    <button class="btn-large" onclick="showSection('exams')">
+                        <i class="fas fa-play-circle"></i>
+                        Start New Test
+                    </button>
+                    <button class="btn-large" onclick="showSection('results')">
+                        <i class="fas fa-chart-bar"></i>
+                        View Results
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Exams Section -->
+        <section id="exams" class="section">
+            <div class="container">
+                <h2>Available Mock Tests</h2>
+                <div class="filter-buttons">
+                    <button class="filter-btn active" onclick="filterExams('all')">All</button>
+                    <button class="filter-btn" onclick="filterExams('neet')">NEET</button>
+                    <button class="filter-btn" onclick="filterExams('jee')">JEE</button>
+                    <button class="filter-btn" onclick="filterExams('free')">Free</button>
+                    <button class="filter-btn" onclick="filterExams('paid')">Premium</button>
+                </div>
+                <div id="examsList" class="exams-grid">
+                    <!-- Exams will be loaded here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Results Section -->
+        <section id="results" class="section">
+            <div class="container">
+                <h2>Your Test Results</h2>
+                <div id="resultsList" class="results-container">
+                    <!-- Results will be loaded here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Mock Test Section -->
+        <section id="mockTest" class="section">
+            <div class="container">
+                <div class="test-header">
+                    <h2 id="testTitle">Mock Test</h2>
+                    <div class="test-timer">
+                        <i class="fas fa-clock"></i>
+                        <span id="timer">00:00</span>
+                    </div>
+                </div>
+                
+                <div class="test-progress">
+                    <div class="progress-bar">
+                        <div id="progressFill" class="progress-fill"></div>
+                    </div>
+                    <div class="progress-text">
+                        Question <span id="currentQuestion">1</span> of <span id="totalQuestions">10</span>
+                    </div>
+                </div>
+
+                <div class="question-container">
+                    <div class="question" id="questionText">
+                        <!-- Question will be loaded here -->
+                    </div>
+                    <div class="options" id="optionsContainer">
+                        <!-- Options will be loaded here -->
+                    </div>
+                </div>
+
+                <div class="test-controls">
+                    <button class="btn-secondary" onclick="previousQuestion()" id="prevBtn">
+                        <i class="fas fa-arrow-left"></i> Previous
+                    </button>
+                    <button class="btn-primary" onclick="nextQuestion()" id="nextBtn">
+                        Next <i class="fas fa-arrow-right"></i>
+                    </button>
+                    <button class="btn-warning" onclick="submitTest()" id="submitBtn" style="display: none;">
+                        <i class="fas fa-paper-plane"></i> Submit Test
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Admin Panel Section -->
+        <section id="adminPanelSection" class="section">
+            <div class="container">
+                <div class="admin-header">
+                    <h2>Admin Panel</h2>
+                    <button class="btn-secondary" onclick="showSection('dashboard')">
+                        <i class="fas fa-arrow-left"></i> Back to Dashboard
+                    </button>
+                </div>
+
+                <div class="admin-stats">
+                    <div class="stat-card">
+                        <i class="fas fa-users"></i>
+                        <h3 id="adminTotalUsers">0</h3>
+                        <p>Total Users</p>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-file-alt"></i>
+                        <h3 id="adminTotalTests">0</h3>
+                        <p>Total Tests</p>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-rupee-sign"></i>
+                        <h3 id="adminTotalRevenue">0</h3>
+                        <p>Total Revenue</p>
+                    </div>
+                </div>
+
+                <div class="admin-tabs">
+                    <button class="tab-btn active" onclick="openAdminTab('examsTab')">Manage Exams</button>
+                    <button class="tab-btn" onclick="openAdminTab('usersTab')">Users</button>
+                    <button class="tab-btn" onclick="openAdminTab('resultsTab')">All Results</button>
+                </div>
+
+                <div id="examsTab" class="admin-tab-content active">
+                    <div class="admin-actions">
+                        <button class="btn-primary" onclick="showAddExamForm()">
+                            <i class="fas fa-plus"></i> Add New Exam
+                        </button>
+                    </div>
+                    <div id="adminExamsList">
+                        <!-- Admin exams list will be loaded here -->
+                    </div>
+                </div>
+
+                <div id="usersTab" class="admin-tab-content">
+                    <div id="adminUsersList">
+                        <!-- Users list will be loaded here -->
+                    </div>
+                </div>
+
+                <div id="resultsTab" class="admin-tab-content">
+                    <div id="adminResultsList">
+                        <!-- All results will be loaded here -->
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Loading Spinner -->
+    <div id="loading" class="loading-spinner" style="display: none;">
+        <div class="spinner"></div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div id="toast" class="toast"></div>
+
+    <!-- Add Exam Modal -->
+    <div id="addExamModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Add New Exam</h3>
+                <span class="close" onclick="closeModal('addExamModal')">&times;</span>
+            </div>
+            <form id="addExamForm">
+                <div class="form-group">
+                    <label for="examTitle">Exam Title</label>
+                    <input type="text" id="examTitle" required>
+                </div>
+                <div class="form-group">
+                    <label for="examType">Exam Type</label>
+                    <select id="examType" required>
+                        <option value="neet">NEET</option>
+                        <option value="jee">JEE</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="examPrice">Price (₹)</label>
+                    <input type="number" id="examPrice" value="0" min="0" required>
+                </div>
+                <div class="form-group">
+                    <label>
+                        <input type="checkbox" id="examActive" checked> Active
+                    </label>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn-secondary" onclick="closeModal('addExamModal')">Cancel</button>
+                    <button type="submit" class="btn-primary">Save Exam</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
